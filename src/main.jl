@@ -2,6 +2,9 @@ include("transition.jl")
 include("emission.jl")
 include("initialize_hmm.jl")
 include("forward_backward.jl")
+include("aic.jl")
+include("bic.jl")
+include("likelihood.jl")
 
 
 hmm = initialize_hmm()
@@ -18,6 +21,19 @@ beta = backward(hmm, steps, turns)
 
 println(alpha)
 println(beta)
+
+p = 5 # say 
+n = 4
+
+log_likelihood = likelihood(alpha, "Log")
+
+println(log_likelihood)
+
+model_aic = aic(log_likelihood, p)
+model_bic = bic(log_likelihood, p, n)
+
+println("AIC : ", model_aic)
+println("BIC : ", model_bic)
 
 
 
