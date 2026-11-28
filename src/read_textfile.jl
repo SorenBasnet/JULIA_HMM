@@ -1,14 +1,12 @@
 
 """
-Comment goes here :
-
+Read and load the provided dataset
 """
 
 function read_file(filename)
 
     # each line from the filename
     lines = readlines(filename)
-
 
     # remove any line starting with '#'
     lines = filter(line -> !isempty(strip(line)) && ! startswith(strip(line), '#'), lines)

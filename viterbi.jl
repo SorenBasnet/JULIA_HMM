@@ -18,13 +18,16 @@ function viterbi(states, initial_matrix, transition_matrix, emission_matrix, obs
     #end
 
     #prev = Matrix{Float64}(undef, rows, cols)
+    prev = Dict{String, Float64}()
+
+
     winner_prob = -1
     best_prob = ""
+    best_states = String[]
 
-    println(winner_prob[1])
 
     for state in states
-        prob[state] = _initialization(initial_matrix[state], emission_matrix[state][observations[1]])
+        prob[state][1] = _initialization(initial_matrix[state], emission_matrix[state][observations[1]])
 
         if winner_prob == -1
             best_prob = state
@@ -35,19 +38,41 @@ function viterbi(states, initial_matrix, transition_matrix, emission_matrix, obs
         end
     end
 
+    #println(prob)
+
     #println(winner_prob)
-    #println(best_prob)
+    println(best_prob)
+    best_state = best_prob
+    push!(best_states, best_state)
+
+    for observation in observations
+
+        #winner_prob = -1
+        #best_prob = ""
+
+        for state in states
+
+            prob[state] = _recursion(transition_matrix[observation][state], emission_matrix[state][observations[2]]) * prob[state]
 
 
+        end
 
+        best_state = states[argmax(prob)]
+        push!(best_states, best_state)
 
+    end
 
+    print(best_states)
 
 end
 
 
 
 function _initialization(initial_matrix_state, emission_matrix_state_observation)
+    return initial_matrix_state * emission_matrix_state_observation
+end
+
+function _recursion(initial_matrix_state, emission_matrix_state_observation)
     return initial_matrix_state * emission_matrix_state_observation
 end
 
