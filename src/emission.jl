@@ -5,21 +5,8 @@
 
 include("weibull_pdf.jl")
 include("wrapped_cauchy_distribution.jl")
+include("hidden_state_structure.jl")
 
-
-struct HiddenState
-
-    state_name::String
-
-    #Weibull parameters
-    shape::Float64
-    scale::Float64
-
-    #Cauchy
-    μ::Float64
-    γ::Float64
-
-end
 
 function emission_likelihood(hmm, steps::Vector, turns::Vector{Float64})
 
@@ -59,7 +46,7 @@ function log_emission_likelihood(hmm, steps::Vector, turns::Vector{Float64})
 
             step_likelihood = weibull_pdf(state.shape, state.scale,steps[t])
             turn_likelihood = wrapped_cauchy_pdf(turns[t], state.μ, state.γ)
-            emission_matrix[i, t] = log(step_likelihood) * log(turn_likelihood)
+            emission_matrix[i, t] = log(step_likelihood) + log(turn_likelihood)
         end
     end
 

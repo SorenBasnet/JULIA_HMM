@@ -1,3 +1,5 @@
+include("hidden_state_structure.jl")
+
 include("transition.jl")
 include("emission.jl")
 include("initialize_hmm.jl")
