@@ -23,7 +23,7 @@ function e_step(alpha, beta, transition_matrix, emission_matrix)
 
         for i in 1:num_states
             for j in 1:num_states
-      
+
                 numerator[i, j] = alpha[i, t] * transition_matrix[i, j] * emission_matrix[j, t+1] * beta[j, t+1]
             end
         end
@@ -46,7 +46,7 @@ function m_step(state_prob, transition_prob, steps, turns)
 
     for i in 1:num_states
         for j in 1:num_states
-        
+
             transition_matrix[i, j] = sum(transition_prob[i, j, :])
         end
 
