@@ -8,13 +8,13 @@ Base.@kwdef struct HiddenState
     scale::Float64 = NaN
 
     #Cauchy
-    #μ::Float64 = NaN
-    #γ::Float64 = NaN
-    #
+    μ::Float64 = NaN
+    γ::Float64 = NaN
+
 
     # von mises
-    μ::Float64 = NaN
-    κ::Float64 = NaN
+    #μ::Float64 = NaN
+    #κ::Float64 = NaN
 
 
     # add emission parameters

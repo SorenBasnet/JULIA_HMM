@@ -9,12 +9,12 @@ include("aic.jl")
 include("bic.jl")
 include("likelihood.jl")
 include("logspace.jl")
-include("smoothed_probability.jl")
-include("v.jl")
+include("viterbi.jl")
+#include("smoothed_probability.jl")
 include("e_step.jl")
 include("estimate_emission.jl")
 include("m_step.jl")
-include("bw.jl")
+include("baum_welch.jl")
 
 
 #########################

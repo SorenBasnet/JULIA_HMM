@@ -1,0 +1,97 @@
+Number of observations: 1494
+Number of variables: 2
+5×2 DataFrame
+ Row │ steps            turns
+     │ Float64?         Float64?
+─────┼────────────────────────────────
+   1 │       0.063177   missing
+   2 │       0.053516         4.06462
+   3 │ missing          missing
+   4 │ missing          missing
+   5 │       0.0480745  missing
+Missing step values: 120
+Missing turn values: 167
+[0.8 0.19999999999999996; 0.19999999999999996 0.8]
+Iteration: 1 | Log-likelihood: -1862.2531936437902
+Iteration: 2 | Log-likelihood: -1843.3377674254987
+Iteration: 3 | Log-likelihood: -1842.8887228635679
+Iteration: 4 | Log-likelihood: -1842.6328395421992
+Iteration: 5 | Log-likelihood: -1842.4130828441812
+Iteration: 6 | Log-likelihood: -1842.2091199435647
+Iteration: 7 | Log-likelihood: -1842.0164695893945
+Iteration: 8 | Log-likelihood: -1841.8337728140139
+Iteration: 9 | Log-likelihood: -1841.6606252614397
+Iteration: 10 | Log-likelihood: -1841.496887663673
+Iteration: 11 | Log-likelihood: -1841.3426971607228
+Iteration: 12 | Log-likelihood: -1841.1980982308917
+Iteration: 13 | Log-likelihood: -1841.0632047198828
+Iteration: 14 | Log-likelihood: -1840.9380233170466
+Iteration: 15 | Log-likelihood: -1840.8224936303902
+Iteration: 16 | Log-likelihood: -1840.716455948714
+Iteration: 17 | Log-likelihood: -1840.6197252970194
+Iteration: 18 | Log-likelihood: -1840.5319544568363
+Iteration: 19 | Log-likelihood: -1840.4527825809753
+Iteration: 20 | Log-likelihood: -1840.381749679808
+Iteration: 21 | Log-likelihood: -1840.3183515186875
+Iteration: 22 | Log-likelihood: -1840.2620461545018
+Iteration: 23 | Log-likelihood: -1840.2123188427079
+Iteration: 24 | Log-likelihood: -1840.1685690820914
+Iteration: 25 | Log-likelihood: -1840.1302845422038
+Iteration: 26 | Log-likelihood: -1840.0969283095515
+Iteration: 27 | Log-likelihood: -1840.0679566374652
+Iteration: 28 | Log-likelihood: -1840.042908549746
+Iteration: 29 | Log-likelihood: -1840.0213364434758
+Iteration: 30 | Log-likelihood: -1840.0028061308842
+Iteration: 31 | Log-likelihood: -1839.9869652502382
+Iteration: 32 | Log-likelihood: -1839.9734444219819
+Iteration: 33 | Log-likelihood: -1839.961957842942
+Iteration: 34 | Log-likelihood: -1839.9522160547465
+Iteration: 35 | Log-likelihood: -1839.9439891226068
+Iteration: 36 | Log-likelihood: -1839.937056950081
+Iteration: 37 | Log-likelihood: -1839.9312416463026
+Iteration: 38 | Log-likelihood: -1839.9263644749014
+Iteration: 39 | Log-likelihood: -1839.9222938859282
+Iteration: 40 | Log-likelihood: -1839.9189065687838
+Iteration: 41 | Log-likelihood: -1839.9160868011638
+Iteration: 42 | Log-likelihood: -1839.9137656020023
+Iteration: 43 | Log-likelihood: -1839.9118410883314
+Iteration: 44 | Log-likelihood: -1839.9102735594713
+Baum-Welch converged at iteration 44
+
+Final log-likelihood: -1839.9102735594713
+
+Estimated initial probabilities:
+[0.442441304954896, 0.557558695045104]
+
+Estimated transition matrix:
+[0.7065132776813393 0.2934867223186606; 0.23289144185815103 0.767108558141849]
+
+Estimated emission parameters:
+HiddenState("Encamped State", 0.8606115749575182, 0.06637553017594768, -3.119043271442334, 1.5719255337208327)
+HiddenState("Exploratory State", 0.8043613583372118, 0.448349080530103, -0.051035598028206675, 1.0514835020801159)
+
+Viterbi best path log-probability: -2110.6956762725895
+First 15 decoded time steps:
+15×4 DataFrame
+ Row │ steps            turns          state_id  behavior
+     │ Float64?         Float64?       Int64     String
+─────┼─────────────────────────────────────────────────────────────
+   1 │       0.063177   missing               1  Encamped State
+   2 │       0.053516         4.06462         1  Encamped State
+   3 │ missing          missing               1  Encamped State
+   4 │ missing          missing               1  Encamped State
+   5 │       0.0480745  missing               1  Encamped State
+   6 │ missing          missing               2  Exploratory State
+   7 │ missing          missing               2  Exploratory State
+   8 │ missing          missing               2  Exploratory State
+   9 │ missing          missing               2  Exploratory State
+  10 │       0.141405   missing               2  Exploratory State
+  11 │ missing          missing               2  Exploratory State
+  12 │ missing          missing               2  Exploratory State
+  13 │       0.237624   missing               2  Exploratory State
+  14 │       0.884219         1.11995         2  Exploratory State
+  15 │       0.551849         4.19498         2  Exploratory State
+
+State Breakdown:
+Encamped State (1):    661 steps (44.2%)
+Exploratory State (2): 833 steps (55.8%)

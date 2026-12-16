@@ -1,3 +1,4 @@
+# weibull pdf
 
 function weibull_pdf(x, λ, k)
 
@@ -9,5 +10,17 @@ function weibull_pdf(x, λ, k)
 
 end
 
+
+# weibull log pdf
+
+function log_weibull_pdf(x, λ, k)
+
+    if x > 0
+        return log(k) - log(λ) + (k-1)*(log(x) - log(λ)) - (x / λ)^k
+    end
+
+    return -Inf
+
+end
 
 

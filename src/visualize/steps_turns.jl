@@ -18,6 +18,22 @@ steps = collect(skipmissing(data.steps))
 p1 = histogram(steps, bins=0:0.05:3.0, xlims=(0, 3.0), xlabel="Step Length (km)", ylabel="Count", title="Bison Step Lengths (n = $(length(steps)))", legend=false, color=:steelblue)
 savefig(p1, "steps.png")
 
+# as we see it
+
+plot(
+    1:length(steps),
+    steps,
+    seriestype = :sticks,
+    xlabel = "Observation",
+    ylabel = "Step length",
+    title = "Individual Steps",
+    legend = false
+)
+
+savefig("steps_obs.png")
+
+
+
 
 # log transformed steps
 
