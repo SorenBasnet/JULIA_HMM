@@ -1,114 +1,52 @@
-
-
 """
-Implement viterbi algorithm here
+Viterbi algorithm implementation here
 """
 
-function viterbi(states, initial_matrix, transition_matrix, emission_matrix, observations)
 
-    rows = length(observations)
-    cols = length(states)
+function viterbi(hmm::BasicHMM, steps::AbstractVector, turns::AbstractVector)
 
-    prob = zeros(rows, cols)
+    K = length(hmm.states)
+    T = length(steps)
+    log_B = log_emission_likelihood(hmm, steps, turns)
+    log_Gamma = log.(hmm.transition_matrix)
+    log_delta = log.(hmm.initial_probability)
+    delta_v = fill(-Inf, K, T)
+    psi = zeros(Int, K, T)
 
-    #prob = Dict{String, Float64}()
-    #sizehint!(prob, rows)
-    #for state in states
-    #    prob[state] = zeros(rows)
-    #end
-
-    #prev = Matrix{Float64}(undef, rows, cols)
-    #prev = Dict{String, Float64}()
-
-    prev = zeros(Int, rows, cols)
-
-    # initialization
-    for j in 1:cols
-        prob[1, j] = initial_matrix[j] * emission_matrix[j,1]
+    #initialization, t = 1
+    for j in 1:K
+        delta_v[j, 1] = log_delta[j] + log_B[j, 1]
     end
 
+    for t in 2:T
+        for j in 1:K
+            best_score = -Inf
+            best_prev_state = 1
 
-    #winner_prob = -1
-    #best_prob = ""
-    #best_states = String[]
+            for i in 1:K
+                score = delta_v[i, t - 1] + log_Gamma[i, j]
+                if score > best_score
+                    best_score = score
+                    best_prev_state = i
+                end
+            end
 
-#
-#    for state in states
-#        prob[state][1] = _initialization(initial_matrix[state], emission_matrix[state][observations[1]])
-#
-#        if winner_prob == -1
-#            best_prob = state
-#            winner_prob = prob[state]
-#        elseif winner_prob < prob[state]
-#            winner_prob = prob[state]
-#            best_prob = state
-#        end
-#    end
-#
-#    #println(prob)
-#
-#    #println(winner_prob)
-#    println(best_prob)
-#    best_state = best_prob
-#    push!(best_states, best_state)
-#
-#    for observation in observations
-#
-#        #winner_prob = -1
-#        #best_prob = ""
-#
-#        for state in states
-#
-#            prob[state] = _recursion(transition_matrix[observation][state], emission_matrix[state][observations[2]]) * prob[state]
-#
-#
-#        end
-#
-#        best_state = states[argmax(prob)]
-#        push!(best_states, best_state)
-#
-#    end
-#
-#    print(best_states)
-#
-    #recursion
-    for t in 2:rows
-        for j in 1:cols
-
-            candidates = [
-                prob[t-1, i] * transition_matrix[i, j]
-                for i in 1:cols
-            ]
-
-            best_previous = argmax(candidates)
-
-            prob[t, j] = candidates[best_previous] *
-                          emission_matrix[j, t]
-
-            prev[t, j] = best_previous
+            delta_v[j, t] = best_score + log_B[j, t]
+            psi[j, t] = best_prev_state
         end
     end
 
-    # termination
-    best_final_state = argmax(prob[rows, :])
+    path = zeros(Int, T)
+    best_path_logprob, path[T] = findmax(delta_v[:, T])
 
-    best_probability = prob[rows, best_final_state]
-
-    # backtracking
-    best_path = zeros(Int, rows)
-
-    best_path[rows] = best_final_state
-
-    for t in (rows-1):-1:1
-        best_path[t] = prev[t+1, best_path[t+1]]
+    for t in (T - 1):-1:1
+        path[t] = psi[path[t + 1], t + 1]
     end
 
-    decoded_states = states[best_path]
+    state_labels = [hmm.states[s].state_name for s in path]
 
-    return decoded_states, best_probability
-
+    return path, state_labels, best_path_logprob
 end
-
 
 
 function _initialization(initial_matrix_state, emission_matrix_state_observation)
@@ -118,58 +56,3 @@ end
 function _recursion(initial_matrix_state, emission_matrix_state_observation)
     return initial_matrix_state * emission_matrix_state_observation
 end
-
-"""
-initial_prob = Dict(
-                    "Sad" => 0.6,
-                    "Happy" => 0.4,
-                   )
-
-
-transition_prob_matrix = Dict(
-                              "Sad" => Dict(
-                                            "Sad" => 0.7,
-                                            "Happy" => 0.3
-                                           ),
-                              "Fever" => Dict(
-                                              "Sad" => 0.4,
-                                              "Happy" => 0.6
-                                             ),
-                             )
-
-emission_prob_matrix = Dict("Sad" => Dict("Red" => 0.1, "Green" => 0.4, "Blue" => 0.5),
-                            "Happy" => Dict("Red" => 0.8, "Green" => 0.1, "Blue" => 0.1 ))
-
-O = ["Red", "Green", "Blue"]
-hidden_states = ["Sad", "Happy"]
-
-
-viterbi(hidden_states, initial_prob, transition_prob_matrix, emission_prob_matrix, O)
-
-"""
-
-"""
-states = ["Sad", "Happy"]
-
-initial_matrix = [0.6, 0.4]
-
-transition_matrix = [
-    0.7 0.3;
-    0.4 0.6
-]
-
-emission_matrix = [
-    0.1 0.4 0.5;
-    0.8 0.1 0.1
-]
-
-observations = ["Red", "Green", "Blue"]
-
-result = viterbi(states, initial_matrix, transition_matrix, emission_matrix, observations)
-
-println(result)
-
-"""
-
-
-
